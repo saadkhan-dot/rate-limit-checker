@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rate Limit Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">RL</div>
+      <div>
+        <h1>Rate Limit Checker</h1>
+        <p>Controlled HTTP response diagnostics</p>
+      </div>
+      <span class="pill">Sequential · No load testing</span>
+    </header>
+
+    <section class="panel">
+      <h2>Test Configuration</h2>
+      <p class="muted">Test only websites you own or have permission to assess. Maximum 10 requests, minimum 5-second interval.</p>
+      <form id="form">
+        <label>Website URL<input id="url" type="url" placeholder="https://example.com" required></label>
+        <div class="settings">
+          <label>Requests (1–10)<input id="count" type="number" min="1" max="10" value="5" required></label>
+          <label>Interval (5–60 seconds)<input id="interval" type="number" min="5" max="60" value="5" required></label>
+        </div>
+        <button id="start">Start controlled test</button>
+      </form>
+      <div id="message" class="message"></div>
+    </section>
+
+    <section id="results" class="panel hidden">
+      <div class="result-head">
+        <div>
+          <h2>Live Execution</h2>
+          <div id="testmeta" class="muted"></div>
+        </div>
+        <button id="stop" class="secondary">Stop test</button>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <p id="status" class="muted"></p>
+      <div id="reason" class="message"></div>
+
+      <h3>Summary</h3>
+      <div class="stats">
+        <div class="stat"><small>Total</small><strong id="total">0</strong></div>
+        <div class="stat"><small>Successful</small><strong id="success">0</strong></div>
+        <div class="stat"><small>Failed</small><strong id="failed">0</strong></div>
+        <div class="stat"><small>Rate limit events</small><strong id="limited">0</strong></div>
+        <div class="stat"><small>Success rate</small><strong id="successRate">—</strong></div>
+        <div class="stat"><small>Avg response</small><strong id="avg">—</strong></div>
+        <div class="stat"><small>Min response</small><strong id="minMs">—</strong></div>
+        <div class="stat"><small>Max response</small><strong id="maxMs">—</strong></div>
+      </div>
+
+      <h3>Rate-Limit Analysis</h3>
+      <div id="analysisBox" class="subpanel"></div>
+
+      <h3>Performance Metrics</h3>
+      <div id="perfBox" class="stats"></div>
+
+      <h3>Quota &amp; Reliability</h3>
+      <div id="metricsBox" class="grid-2"></div>
+
+      <h3>Response-Level Evidence</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Status</th>
+              <th>Response time</th>
+              <th>Rate-limit headers</th>
+              <th>Error</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>Rate-limit detection is based on observed responses, not a guaranteed server limit. Redirects are not followed.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
